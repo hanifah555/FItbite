@@ -1,0 +1,177 @@
+export type KitchenMenuItem = {
+  id: string;
+  name: string;
+  category: "Buah" | "Makanan" | "Minuman";
+  description: string;
+  image: string;
+  price: number;
+  stock: number;
+  calories: number;
+  protein: number;
+  fat: number;
+  carbs: number;
+  allergens: string[];
+  available?: boolean;
+  showToday?: boolean;
+};
+
+export const initialKitchenMenuItems: KitchenMenuItem[] = [
+  {
+    id: "buah-potong-campur",
+    name: "Buah Potong Campur",
+    category: "Buah",
+    description: "Mangga, melon, buah naga, dan anggur segar dalam cup.",
+    image: "/images/menu-buah.jpg",
+    price: 12000,
+    stock: 38,
+    calories: 150,
+    protein: 2,
+    fat: 0,
+    carbs: 36,
+    allergens: [],
+  },
+  {
+    id: "yogurt-granola-buah",
+    name: "Yogurt Granola Buah",
+    category: "Buah",
+    description: "Yogurt Yunani dengan granola renyah dan stroberi segar.",
+    image: "/images/menu-yougurt.jpg",
+    price: 16000,
+    stock: 39,
+    calories: 260,
+    protein: 12,
+    fat: 8,
+    carbs: 34,
+    allergens: ["susu", "gluten"],
+  },
+  {
+    id: "bowl-tempe-tahu",
+    name: "Bowl Tempe Tahu",
+    category: "Makanan",
+    description: "Tempe dan tahu goreng renyah dengan nasi merah dan taoge.",
+    image: "/images/menu-tempe.jpg",
+    price: 15000,
+    stock: 39,
+    calories: 380,
+    protein: 24,
+    fat: 14,
+    carbs: 42,
+    allergens: ["kedelai", "kacang"],
+  },
+  {
+    id: "nasi-ayam-panggang",
+    name: "Nasi Ayam Panggang",
+    category: "Makanan",
+    description: "Dada ayam panggang bumbu rempah, nasi merah, brokoli, dan wortel.",
+    image: "/images/menu-ayam-panggang.jpg",
+    price: 18000,
+    stock: 36,
+    calories: 425,
+    protein: 42,
+    fat: 12,
+    carbs: 45,
+    allergens: ["kedelai"],
+  },
+  {
+    id: "nasi-merah-ayam-kari",
+    name: "Nasi Merah Ayam Kari",
+    category: "Makanan",
+    description: "Ayam kari gurih dengan nasi merah dan timun segar.",
+    image: "/images/menu-ayam-kari.jpg",
+    price: 20000,
+    stock: 37,
+    calories: 480,
+    protein: 38,
+    fat: 15,
+    carbs: 52,
+    allergens: ["kedelai", "santan"],
+  },
+  {
+    id: "oatmeal-pisang-madu",
+    name: "Oatmeal Pisang Madu",
+    category: "Makanan",
+    description: "Oatmeal lembut dengan pisang, madu, dan almond panggang.",
+    image: "/images/menu-oatmeal.jpg",
+    price: 14000,
+    stock: 23,
+    calories: 320,
+    protein: 10,
+    fat: 7,
+    carbs: 58,
+    allergens: ["gluten"],
+  },
+  {
+    id: "salad-ayam-segar",
+    name: "Salad Ayam Segar",
+    category: "Makanan",
+    description: "Sayuran segar dengan ayam panggang dan dressing ringan.",
+    image: "/images/menu-salad.jpg",
+    price: 22000,
+    stock: 25,
+    calories: 350,
+    protein: 35,
+    fat: 10,
+    carbs: 20,
+    allergens: ["telur"],
+  },
+  {
+    id: "salmon-panggang-nasi-merah",
+    name: "Salmon Panggang Nasi Merah",
+    category: "Makanan",
+    description: "Salmon panggang dengan nasi merah dan sayuran.",
+    image: "/images/menu-salmon.jpg",
+    price: 38000,
+    stock: 18,
+    calories: 520,
+    protein: 45,
+    fat: 22,
+    carbs: 40,
+    allergens: ["ikan", "susu"],
+  },
+  {
+    id: "jus-jeruk-segar",
+    name: "Jus Jeruk Segar",
+    category: "Minuman",
+    description: "Jus jeruk segar tanpa tambahan pemanis.",
+    image: "/images/menu-jus.jpg",
+    price: 10000,
+    stock: 30,
+    calories: 120,
+    protein: 2,
+    fat: 0,
+    carbs: 28,
+    allergens: [],
+  },
+  {
+    id: "smoothie-stroberi",
+    name: "Smoothie Stroberi",
+    category: "Minuman",
+    description: "Stroberi dan yogurt lembut untuk teman aktivitasmu.",
+    image: "/images/menu-smoothie.jpg",
+    price: 14000,
+    stock: 22,
+    calories: 180,
+    protein: 6,
+    fat: 4,
+    carbs: 30,
+    allergens: ["susu"],
+  },
+  {
+    id: "teh-hijau-melati",
+    name: "Teh Hijau Melati",
+    category: "Minuman",
+    description: "Teh hijau melati ringan tanpa gula.",
+    image: "/images/menu-teh.jpg",
+    price: 8000,
+    stock: 42,
+    calories: 0,
+    protein: 0,
+    fat: 0,
+    carbs: 0,
+    allergens: [],
+  },
+];
+
+export function formatKitchenPrice(price: number) {
+  return `Rp ${new Intl.NumberFormat("id-ID").format(price)}`;
+}
